@@ -206,7 +206,10 @@ export class AppComponent implements OnInit {
    * @returns {boolean}
    */
   handleNoUser(): boolean {
-    this.navToLogin();
+    const path = this.router.url.split(/[?#]/, 1)[0].replace(/\/$/, '');
+    if (path !== '/imprint' && path !== '/privacy-policy') {
+      this.navToLogin();
+    }
     return false;
   }
 
